@@ -1,6 +1,7 @@
 """
 Liho barvanje grafov (odd coloring).
 Metoda: vracanje (backtracking). Graf je slovar {vozlisce: seznam sosedov}.
+Predpostavka: graf je POVEZAN (kot v nalogi: vsi grafi iz geng -c so povezani).
 """
 from collections import deque
 
@@ -10,7 +11,7 @@ def G_to_adj(G):
     return {v: list(G.neighbors(v)) for v in G.vertices(sort=False)}
 
 def is_odd_coloring(adj, col): 
-    # adj je seznam sosednosti grafa
+    # adj je slovar sosednosti grafa
     # col je slovar, ki vsakemu vozliscu doloca barvo
     """NEODVISNO preverjanje: ali je col liho barvanje grafa adj?"""
     for v in adj: # za vsako vozlisce
@@ -27,37 +28,14 @@ def is_odd_coloring(adj, col):
                 return False                    
     return True # sicer vrnemo True
 
-# POVEZANE KOMPONENTE GRAFA
-def _components(adj):
-    seen, comps = set(), [] 
-    # seen je mnozica vozlisc, ki smo jih ze obiskali
-    # comps je seznam, v katerega bomo shranjevali povezane komponente
-    for s in adj: # gremo cez vsa vozlisca grafa
-        if s in seen: # ce smo s ze videli, gremo naprej
-            continue
-        comp, q = [], deque([s])
-        # comp = [] – seznam za vozlisca trenutne komponente
-        # q = deque([s]) – vrsto, v katero damo zacetno vozlisce s
-        seen.add(s) # s oznacimo kot viden
-        while q: # dokler vrsta ni prazna
-            v = q.popleft() # odstranimo prvo vozlisce v vrsti in ga shranimo v v
-            comp.append(v) # to vozlisce dodamo v trenutno povezano komponento
-            for u in adj[v]: # za vsakega soseda od v
-                if u not in seen: # ce u se nismo obiskali
-                    seen.add(u) # ga damo v seen
-                    q.append(u) # in dodamo v vrsto
-        comps.append(comp) # komponento, ki smo jo nasli damo v comps
-    return comps
 
-
-# Cilj je najti liho barvanje povezane komponente grafa z najvec k razlicnimi barvami.
+# Cilj je najti liho barvanje POVEZANEGA grafa z najvec k razlicnimi barvami.
 # Ce ga najde, vrne slovar col, v katerem je ob vsakem vozliscu zapisana njegova barva.
 # Sicer vrne None. 
-def _odd_coloring_connected(adj, comp, k):
-    # adj – slovar sosednosti grafa.
-    # comp – seznam vozlisc ene povezane komponente.
+def odd_coloring(adj, k):
+    # adj – slovar sosednosti grafa (graf je povezan).
     # k – najvecje dovoljeno stevilo razlicnih barv.
-    start = max(comp, key=lambda v: len(adj[v]))   # zacnemo pri vozliscu z najvec sosedi
+    start = max(adj, key=lambda v: len(adj[v]))   # zacnemo pri vozliscu z najvec sosedi
     # To je koristno, ker ima vozlisce z veliko sosedi navadno vec omejitev pri izbiri barve.
     order, seen, q = [], {start}, deque([start])
     # order = vrstni red obiskovanja vozlisc
@@ -70,6 +48,9 @@ def _odd_coloring_connected(adj, comp, k):
             if u not in seen: # ce se ni bil obiskan
                 seen.add(u) # ga damo med obiskane
                 q.append(u) # ga dodamo v vrsto
+
+    # Varovalka: ce BFS ni obiskal vseh vozlisc, graf ni povezan in rezultat bi bil napacen.
+    assert len(order) == len(adj), "graf mora biti povezan"
 
     col = {} # pripravimo prazen slovar, v katerega bomo shranjevali barve vozlisc
 
@@ -121,20 +102,8 @@ def _odd_coloring_connected(adj, comp, k):
     return dict(col) if extend(0, 0) else None
     # Ce extend najde resitev, vrnemo dict(col), sicer vrnemo None. 
 
-def odd_coloring(adj, k):
-    """Liho k-barvanje celotnega grafa (slovar vozlisce->barva) ali None."""
-    result = {} # prazen slovar, v katerega bomo shranjevali koncno barvanje celotnega grafa
-    for comp in _components(adj): # gremo cez vse komponente
-        sub = _odd_coloring_connected(adj, comp, k) # dolocimo liho barvanje komponente
-        if sub is None: # ce za katerokoliko komponento ne najdemo lihega barvanja, vrnemo None
-            return None
-        result.update(sub) # ce smo nasli barvanje, dodamo v result
-    return result
 
-# Opomba: v sub in result so kljuci vozlisca in vrednosti barve teh vozlisc.
-
-
-# Ta funkcija poisce liho kromaticno stevilo grafa in ustrezno barvanje.
+# Ta funkcija poisce liho kromaticno stevilo (povezanega) grafa in ustrezno barvanje.
 def odd_chromatic_number(adj):
     if not adj: # ce graf nima vozlisc, vrnemo kromaticno st. 0 in barvanje kot prazen slovar.
         return 0, {}
@@ -143,7 +112,7 @@ def odd_chromatic_number(adj):
         col = odd_coloring(adj, k) # A lahko pobarvamo graf?
         if col is not None: # ce ga lahko:
             assert is_odd_coloring(adj, col)        # varnostno preverjanje (True če je res, sicer vrne napako AssertionError)
-            return k, col # vrnemo najmanjse st. barv in ustrezno barvanje
+            return k, col # vrnemo najmanjse st. barv in ustrezno barvo
         k += 1 # sicer st. barv povecamo za 1
 
 # col: ključi vozlišča, vrednosti njihove barve
