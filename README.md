@@ -11,7 +11,14 @@
 - [`odd_coloring.py`](odd_coloring.py): program za izračun lihega kromatičnega števila χₒ(G) povezanega grafa (vračanje).
 - [`test_odd_osnovno.py`](test_odd_osnovno.py): testi (cikli, polni grafi, zvezde, groba sila na majhnih grafih).
 - [`razlaga_kode.md`](razlaga_kode.md): razlaga glavne ideje in delovanja kode.
+- [`Grafi_po_razredih.ipynb`](Grafi_po_razredih.ipynb)
+- [`domneve_in_vecji_grafi.ipynb`](domneve_in_vecji_grafi.ipynb)
+- [`grafi_domneva1.jsonl`](grafi_domneva1.jsonl)
+- [`grafi_domneva2_disjunktni.jsonl`](grafi_domneva2_disjunktni.jsonl)
+- [`rezultati_domneva2_disjunktni.json`](rezultati_domneva2_disjunktni.json)
+- [`rezultati_domneva2_izcrpno.json`](rezultati_domneva2_izcrpno.json)
 - [`porocilo.pdf`](porocilo.pdf): poročilo
+- [`opis.pdf`](kratko_porocilo/opis.pdf): kratek opis projekta
 
 ## Zahteve
 
