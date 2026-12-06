@@ -1,0 +1,132 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[slovene]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,left=18mm,right=18mm,top=15mm,bottom=17mm]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Liha barvanja ravninskih grafov brez sosednjih kratkih ciklov}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist{nosep,leftmargin=*,topsep=3pt}
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+\begin{document}
+
+
+{\Large\bfseries Liha barvanja ravninskih grafov brez sosednjih kratkih ciklov\par}
+\vspace{5pt}
+
+\textbf{Finančni praktikum 2026/27 · Poročilo}\\
+
+\section*{Opis problema}
+
+Naj bo $G$ enostaven povezan graf z množico vozlišč $V(G)$. Za vozlišče $v$ z $N(v)$ označimo njegovo množico sosedov 
+brez $v$ samega. Pravilno barvanje sosednjima vozliščema priredi različni barvi. Pravilno barvanje je \textbf{liho}, 
+če ima vsako neizolirano vozlišče $v$ v $N(v)$ vsaj eno barvo $i$, za katero je
+\[
+  \bigl|\{u\in N(v) : c(u)=i\}\bigr| \quad\text{liho število.}
+\]
+Najmanjše število barv, s katerim obstaja liho barvanje grafa $G$, imenujemo \textbf{liho kromatično število} $\chi_o(G)$. 
+
+\subsection*{Znani rezultati in odprti problem}
+
+Liha barvanja so bila uvedena v delu \cite{petrusevski_in_skrekovski}, kjer je bilo dokazano, da za vsak ravninski graf velja $\chi_o(G)\le 9$. 
+Trenutno najboljša znana splošna zgornja meja za ravninske grafe je $8$ \cite{petr_in_portier}. Domneva pa je, da velja
+\[
+  \chi_o(G)\le 5 \quad \text{za vsak ravninski graf } G.
+\]
+Ta meja bi bila najboljša možna. Za cikle namreč velja
+\[
+  \chi_o(C_n)=
+  \begin{cases}
+    3, & 3\mid n,\\
+    5, & n=5,\\
+    4, & \text{sicer.}
+  \end{cases}
+\]
+
+Poseben primer je $C_5$. Vozlišče $v$ ima v ciklu natanko dva soseda. Da je ena od barv v $N(v)$ liha, morata imeti ta soseda 
+različni barvi. Torej imata različni barvi tudi vsaki dve vozlišči na razdalji $2$. V $C_5$ je vsak par vozlišč na razdalji 
+največ $2$, zato morajo biti vse barve različne in $\chi_o(C_5)=5$. Enak premislek za splošen cikel $C_n$ pokaže, da morajo 
+imeti vsa vozlišča na razdalji največ $2$ različne barve. Zato je za $n$, ki ni deljiv s $3$, potrebnih vsaj $4$ barve.
+
+
+\subsection*{Vprašanja, ki jih obravnavamo}
+
+Ker je $C_5$ edini cikel s petimi barvami, nas zanima, kaj pomeni omejitev, da so kratki cikli v grafu ``daleč narazen''. Cikla sta \emph{sosednja}, če imata skupno povezavo, in \emph{sekajoča se}, če imata skupno vozlišče. Obravnavamo naslednjih pet razredov povezanih ravninskih grafov:
+\begin{enumerate}[label=(\alph*)]
+  \item grafi brez dveh sosednjih 3-ciklov;
+  \item grafi brez dveh sosednjih ciklov dolžine največ 4 (in ločeno največ 5);
+  \item grafi brez dveh sekajočih se ciklov dolžine največ 4;
+  \item grafi, v katerih noben 4-cikel ni soseden dvema ali več drugim 4-ciklom;
+  \item grafi brez dveh sekajočih se ciklov dolžine največ 5.
+\end{enumerate}
+
+Projekt zajema tri sklope:
+\begin{enumerate}
+  \item Implementiramo program za izračun $\chi_o(G)$ (iskanje z vračanjem) in ga preverimo preprostih grafih. Dobljene rezultate
+        primerjamo še z rezultati po CLP, da še dodatno preverimo pravilnost algoritma.
+  \item Za vsak od razredov (a)--(e) izračunamo $\chi_o(G)$ za vse povezane ravninske grafe majhnega reda. Za vsak razred 
+  zapišemo največjo vrednost $\chi_o(G)$ in naštejemo vse grafe, ki potrebujejo 5 barv. Odgovoriti želimo na vprašanja: ali 
+  vsi taki grafi vsebujejo 5-cikel, za katere razrede je $C_5$ edini graf s petimi barvami in kakšna je struktura grafov, 
+  ki potrebujejo 5 barv, ter ali obstaja neskončna družina bistveno različnih takih grafov.
+  \item Poskusimo ugotoviti, ali je lahko število barv še manjše. Iščemo razrede iz točke 2, v katerih ima vsak graf razen $C_5$ lastnost $\chi_o(G)\le 4$, in naraven razred ravninskih grafov z $\chi_o(G)\le 3$. Pri slednjem moramo upoštevati, da cikli $C_n$ z $3\nmid n$ potrebujejo 4 barve. Oblikujemo domneve in jih preizkusimo na večjih naključnih ravninskih grafih iz razreda (na primer z brisanjem povezav naključnega ravninskega grafa, dokler ne velja pogoj razreda). Liho 4-barvanje iščemo z vračanjem ali simuliranim ohlajanjem. Vsak domnevni protiprimer preverimo z natančnim programom, saj hevristika daje le zgornje meje.
+\end{enumerate}
+
+
+\section*{Metode in program}
+
+% V Metodah in programu samo na kratko opišita svoj del kode.
+
+\subsection*{Iskanje lihega barvanja (backtracking)}
+
+Koda je razdeljena na tri glavne dele:
+
+\begin{enumerate}
+    \item \textbf{Preverjanje barvanja} (\texttt{is\_odd\_coloring})\\
+        Funkcija preveri, ali je dano barvanje liho. Najprej preveri, da sta vozlišči vsake povezave obarvani z 
+        različnima barvama. Nato za vsako neizolirano vozlišče preštejemo, kolikokrat se posamezna barva pojavi med 
+        njegovimi sosedi, in preverimo, da obstaja vsaj ena barva z lihim številom pojavitev. Izolirana vozlišča 
+        preskočimo, ker zanje pogoj lihosti ne velja. Če so vsi pogoji izpolnjeni, funkcija vrne 
+        \texttt{True}, sicer \texttt{False}.
+    \item \textbf{Iskanje barvanja} (\texttt{odd\_coloring})\\
+         Funkcija za povezan graf in število $k$ poišče liho barvanje z največ $k$ barvami ali vrne \texttt{None}. 
+         Vozlišča uredimo z BFS, začnemo pri vozlišču z največ sosedi, nato jih z vračanjem barvamo po tem vrstnem redu. 
+         Pri vsakem vozlišču poskusimo že uporabljene barve in kvečjemu eno novo. Po vsaki dodelitvi preverimo pogoj 
+         lihosti za vozlišča, katerih soseščina je zdaj v celoti obarvana, in po potrebi delno barvanje zavržemo. 
+         Sicer nadaljujemo.
+    \item \textbf{Iskanje najmanjšega števila barv} (\texttt{odd\_chromatic\_number})\\
+        Funkcija za $k = 1, 2, \dots$ zaporedoma kliče \texttt{odd\_coloring} in se ustavi pri prvem $k$, za katerega 
+        barvanje obstaja. Ker je iskanje pri vsakem $k$ natančno, je ta $k$ res $\chi_o(G)$. Najdeno barvanje se 
+        dodatno preveri s funkcijo \texttt{is\_odd\_coloring}. Funkcija vrne $k$ in pripadajoče barvanje.
+\end{enumerate}
+
+\subsection*{Preverjanje in primerjava z ILP}
+
+\subsection*{Generiranje grafov in filtriranje po razredih}
+
+\section*{Ugotovitve}
+
+% Za svoj sklop napišita, ka sta računala in ka sta ugotovila (pa tabele in slike
+% je pomojem fajn, da damo).
+
+\subsection*{Razredi (a)--(e): majhni grafi}
+
+\subsection*{Grafi, ki potrebujejo 5 barv}
+
+\subsection*{Domneve za meje 3, 4 in 5 ter test na večjih grafih}
+
+\section*{Zaključek}
+
+
+
+\bibliographystyle{plain}
+\bibliography{viri}
+
+\end{document}
