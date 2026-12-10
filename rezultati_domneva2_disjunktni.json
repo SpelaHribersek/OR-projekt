@@ -7,7 +7,7 @@
     },
     "max_chi": 1,
     "counterexamples": [],
-    "seconds": 0.003
+    "seconds": 0.022
   },
   "2": {
     "n": 2,
@@ -17,7 +17,7 @@
     },
     "max_chi": 2,
     "counterexamples": [],
-    "seconds": 0.002
+    "seconds": 0.008
   },
   "3": {
     "n": 3,
@@ -27,7 +27,7 @@
     },
     "max_chi": 3,
     "counterexamples": [],
-    "seconds": 0.003
+    "seconds": 0.011
   },
   "4": {
     "n": 4,
@@ -38,7 +38,7 @@
     },
     "max_chi": 3,
     "counterexamples": [],
-    "seconds": 0.004
+    "seconds": 0.024
   },
   "5": {
     "n": 5,
@@ -48,7 +48,7 @@
     },
     "max_chi": 3,
     "counterexamples": [],
-    "seconds": 0.004
+    "seconds": 0.012
   },
   "6": {
     "n": 6,
@@ -59,7 +59,7 @@
     },
     "max_chi": 3,
     "counterexamples": [],
-    "seconds": 0.015
+    "seconds": 0.032
   },
   "7": {
     "n": 7,
@@ -69,7 +69,7 @@
     },
     "max_chi": 3,
     "counterexamples": [],
-    "seconds": 0.075
+    "seconds": 0.376
   },
   "8": {
     "n": 8,
@@ -80,7 +80,7 @@
     },
     "max_chi": 3,
     "counterexamples": [],
-    "seconds": 1.121
+    "seconds": 3.016
   },
   "9": {
     "n": 9,
@@ -90,6 +90,17 @@
     },
     "max_chi": 3,
     "counterexamples": [],
-    "seconds": 28.012
+    "seconds": 67.027
+  },
+  "10": {
+    "n": 10,
+    "graphs_in_class": 626,
+    "chi_histogram": {
+      "2": 7,
+      "3": 619
+    },
+    "max_chi": 3,
+    "counterexamples": [],
+    "seconds": 2004.978
   }
 }

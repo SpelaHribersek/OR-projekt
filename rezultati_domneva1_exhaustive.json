@@ -1,0 +1,87 @@
+{
+  "1": {
+    "n": 1,
+    "graphs_in_class": 1,
+    "with_odd_4_coloring": 1,
+    "without_odd_4_coloring": 0,
+    "counterexamples": [],
+    "seconds": 0.05
+  },
+  "2": {
+    "n": 2,
+    "graphs_in_class": 1,
+    "with_odd_4_coloring": 1,
+    "without_odd_4_coloring": 0,
+    "counterexamples": [],
+    "seconds": 0.01
+  },
+  "3": {
+    "n": 3,
+    "graphs_in_class": 2,
+    "with_odd_4_coloring": 2,
+    "without_odd_4_coloring": 0,
+    "counterexamples": [],
+    "seconds": 0.01
+  },
+  "4": {
+    "n": 4,
+    "graphs_in_class": 4,
+    "with_odd_4_coloring": 4,
+    "without_odd_4_coloring": 0,
+    "counterexamples": [],
+    "seconds": 0.01
+  },
+  "5": {
+    "n": 5,
+    "graphs_in_class": 8,
+    "with_odd_4_coloring": 7,
+    "without_odd_4_coloring": 1,
+    "counterexamples": [
+      {
+        "is_C5": true,
+        "graph6": "DUW"
+      }
+    ],
+    "seconds": 0.01
+  },
+  "6": {
+    "n": 6,
+    "graphs_in_class": 20,
+    "with_odd_4_coloring": 20,
+    "without_odd_4_coloring": 0,
+    "counterexamples": [],
+    "seconds": 0.02
+  },
+  "7": {
+    "n": 7,
+    "graphs_in_class": 50,
+    "with_odd_4_coloring": 50,
+    "without_odd_4_coloring": 0,
+    "counterexamples": [],
+    "seconds": 0.06
+  },
+  "8": {
+    "n": 8,
+    "graphs_in_class": 151,
+    "with_odd_4_coloring": 151,
+    "without_odd_4_coloring": 0,
+    "counterexamples": [],
+    "seconds": 0.2
+  },
+  "9": {
+    "n": 9,
+    "graphs_in_class": 483,
+    "with_odd_4_coloring": 483,
+    "without_odd_4_coloring": 0,
+    "counterexamples": [],
+    "seconds": 0.95
+  },
+  "10": {
+    "n": 10,
+    "graphs_in_class": 1770,
+    "with_odd_4_coloring": 1770,
+    "without_odd_4_coloring": 0,
+    "counterexamples": [],
+    "seconds": 11.22
+  }
+}
