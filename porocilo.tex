@@ -109,6 +109,47 @@ Koda je razdeljena na tri glavne dele:
 
 \subsection*{Preverjanje in primerjava z ILP}
 
+Pravilnost backtrackinga preverimo na več načinov. Najprej rezultate primerjamo z znanimi vrednostmi: pri ciklih $C_3,\dots,C_{30}$ 
+s formulo iz uvoda, pri polnih grafih $K_2,\dots,K_7$ z $\chi_o(K_n)=n$ ter pri zvezdah z 1 do 8 listi, kjer je $\chi_o=2$ za 
+liho in $\chi_o=3$ za sodo število listov. Nato rezultate primerjamo z grobo silo, ki preizkusi vse razporeditve barv, na vseh 
+povezanih grafih do 5 vozlišč.
+
+Za neodvisno kontrolo problem zapišemo še kot celoštevilski linearni program (\texttt{ilp\_odd\_coloring}) za dano število barv 
+$k$. Za vsako vozlišče $v$ in barvo $c\in\{1,\dots,k\}$ uvedemo spremenljivke: $x_{v,c}\in\{0,1\}$ pove, ali ima $v$ barvo $c$, 
+$y_{v,c}\in\{0,1\}$ pove, ali se barva $c$ med sosedi vozlišča $v$ pojavi liho mnogokrat, $t_{v,c}\in\mathbb{Z}_{\ge 0}$ pa je 
+pomožna spremenljivka za izražanje parnosti. Pogoji so:
+\begin{align*}
+  &\sum_{c=1}^{k} x_{v,c} = 1 && \text{za vsako vozlišče } v, \\
+  &x_{u,c} + x_{v,c} \le 1 && \text{za vsako povezavo } uv \text{ in vsako barvo } c, \\
+  &\sum_{u\in N(v)} x_{u,c} = 2\,t_{v,c} + y_{v,c} && \text{za vsako neizolirano vozlišče } v \text{ in vsako barvo } c, \\
+  &\sum_{c=1}^{k} y_{v,c} \ge 1 && \text{za vsako neizolirano vozlišče } v.
+\end{align*}
+Prvi pogoj zagotovi, da ima vsako vozlišče natanko eno barvo, drugi, da je barvanje pravilno. Tretji pogoj pove, da je število 
+sosedov barve $c$ enako $2t_{v,c}+y_{v,c}$, kar ob $y_{v,c}\in\{0,1\}$ pomeni, da je $y_{v,c}$ parnost tega števila. Četrti 
+pogoj zahteva, da ima vsako neizolirano vozlišče vsaj eno barvo z lihim številom pojavitev med sosedi. Za izolirana vozlišča 
+zadnja dva pogoja ne veljata. Ciljne funkcije ni, saj iščemo le dopustno rešitev. Število barv $k$ povečujemo od 1, dokler model 
+ni rešljiv.
+Število barv iz ILP primerjamo s številom iz backtrackinga na ciklih, polnih grafih, zvezdah in na vseh povezanih ravninskih 
+grafih do 7 vozlišč. Barvanje, ki ga vrne ILP, dodatno preverimo s funkcijo \texttt{is\_odd\_coloring}. Ker modela temeljita 
+na povsem različnih metodah, ujemanje rezultatov močno podpira pravilnost obeh programov.
+\begin{table}[h]
+\centering
+\begin{tabular}{rrrr}
+\hline
+$n$ & št. grafov & backtracking [s] & ILP [s] \\
+\hline
+1 & 1   & 0.00 & 0.00 \\
+2 & 1   & 0.00 & 0.00 \\
+3 & 2   & 0.00 & 0.03 \\
+4 & 6   & 0.00 & 0.08 \\
+5 & 20  & 0.00 & 0.52 \\
+6 & 99  & 0.01 & 2.28 \\
+7 & 646 & 0.09 & 23.42 \\
+\hline
+\end{tabular}
+\caption{Primerjava časov backtrackinga in ILP na vseh povezanih ravninskih grafih z $n$ vozlišči (en zagon).}
+\end{table}
+
 \subsection*{Generiranje grafov in filtriranje po razredih}
 
 \section*{Ugotovitve}

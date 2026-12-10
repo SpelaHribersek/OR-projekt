@@ -1,5 +1,7 @@
 import itertools
+import time
 from odd_coloring import *
+from ilp_coloring import ilp_odd_chromatic_number
 from sage.all import *
 
 
@@ -39,3 +41,40 @@ for n in range(1, 6):
         adj = G_to_adj(G)
         assert odd_chromatic_number(adj)[0] == brute(adj), G.graph6_string()
 print("4) groba sila, vsi povezani grafi do 5 vozlisc OK")
+
+
+
+# 5) ILP proti backtrackingu: cikli, polni grafi in zvezde
+for n in range(3, 16):
+    adj = G_to_adj(graphs.CycleGraph(n))
+    assert ilp_odd_chromatic_number(adj)[0] == odd_chromatic_number(adj)[0], ("ILP cikel", n)
+for n in range(2, 7):
+    adj = G_to_adj(graphs.CompleteGraph(n))
+    assert ilp_odd_chromatic_number(adj)[0] == odd_chromatic_number(adj)[0], ("ILP K", n)
+for n in range(1, 8):
+    adj = G_to_adj(graphs.StarGraph(n))
+    assert ilp_odd_chromatic_number(adj)[0] == odd_chromatic_number(adj)[0], ("ILP zvezda", n)
+print("5) ILP = backtracking na ciklih, polnih grafih in zvezdah OK")
+
+
+# 6) ILP proti backtrackingu na VSEH POVEZANIH RAVNINSKIH grafih do 7 vozlisc
+for n in range(1, 8):
+    t_bt = t_ilp = 0.0
+    stevilo = 0
+    for G in graphs.nauty_geng(f"-c {n}"):
+        if not G.is_planar():
+            continue
+        adj = G_to_adj(G)
+
+        t0 = time.time()
+        k_bt, col_bt = odd_chromatic_number(adj)
+        t_bt += time.time() - t0
+
+        t0 = time.time()
+        k_ilp, col_ilp = ilp_odd_chromatic_number(adj)
+        t_ilp += time.time() - t0
+
+        assert k_bt == k_ilp, (G.graph6_string(), k_bt, k_ilp)
+        stevilo += 1
+    print(f"n={n}: {stevilo} grafov, backtracking {t_bt:.2f} s, ILP {t_ilp:.2f} s")
+print("6) ILP = backtracking na vseh povezanih ravninskih grafih do 7 vozlisc OK")

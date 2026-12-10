@@ -9,7 +9,8 @@
 ## Vsebina repozitorija
 
 - [`odd_coloring.py`](odd_coloring.py): program za izračun lihega kromatičnega števila χₒ(G) povezanega grafa (vračanje).
-- [`test_odd_osnovno.py`](test_odd_osnovno.py): testi (cikli, polni grafi, zvezde, groba sila na majhnih grafih).
+- [`ilp_coloring.py`](ilp_coloring.py): barvanje s celoštevilskim linearnim programiranjem.
+- [`test_odd_osnovno.py`](test_odd_osnovno.py): testi (cikli, polni grafi, zvezde, groba sila na majhnih grafih) in časovna primerjava med barvanjem s CLP in backtrackingom.
 - [`razlaga_kode.md`](razlaga_kode.md): razlaga glavne ideje in delovanja kode.
 - [`Grafi_po_razredih.ipynb`](Grafi_po_razredih.ipynb)
 - [`domneve_in_vecji_grafi.ipynb`](domneve_in_vecji_grafi.ipynb)
