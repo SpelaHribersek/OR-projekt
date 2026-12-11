@@ -38,3 +38,22 @@ Nato rezultate backtrackinga primerjamo še z neodvisnim ILP modelom (`ilp_odd_c
 
 Testiramo tako, da v terminal napišemo: `sage python3 test_odd_osnovno.py` v mapi repozitorija. Sage je bil uporabljen za generiranje grafov pri testiranju. 
 
+## Preverjanje domnev in testiranje na večjih grafih (`domneve_in_vecji_grafi.ipynb`)
+
+### Domneva 1 ($\chi_o(G) \le 4$ v razredu (e), razen $C_5$)
+1. **Filtriranje kratkih ciklov (`short_cycle_edge_sets`, `has_intersecting_cycles_at_most`, `filter_intersecting_cycles`)**
+   Poišče vse enostavne cikle dolžine največ 5 in preveri, ali imata katera koli dva skupno vozlišče.
+2. **Izčrpno preverjanje (`geng_planarg_class_e`, `run_conjecture1_exhaustive`)**
+   Z `geng` in `planarg` generira vse neizomorfne povezane ravninske grafe za $n = 1, \dots, 10$, pri čemer za $n \ge 6$ uporabi zgornjo mejo povezav $m \le \lfloor 1,75n - 3 \rfloor$. Za vsak graf iz razreda (e) preveri obstoj lihega 4-barvanja in rezultate shrani v `rezultati_domneva1_exhaustive.json`.
+3. **Vzorčenje gostih grafov (`random_planar_triangulation`, `sample_class_e_planar_graph`)**
+   Zgradi naključno ravninsko triangulacijo, enkrat poišče kratke cikle ($\le 5$), sproti briše povezave s sekajočih se ciklov, nato pa izbrisane povezave v naključnem vrstnem redu poskusi vrniti nazaj v graf (če ne kršijo pogoja razreda), da grafi ostanejo gosti.
+4. **Testiranje na večjih grafih (`has_odd_4_coloring`, `test_conjecture_1`)**
+   Za večje rede ($n \in \{15, 20, 30, 50, 75\}$) preverja obstoj lihega 4-barvanja z `odd_coloring(adj, 4)` in testirane grafe sproti shranjuje v `grafi_domneva1.jsonl`.
+
+### Domneva 2 ($\chi_o(G) \le 3$ za grafe z disjunktnimi $3k$-cikli)
+1. **Preverjanje razreda (`simple_cycle_edge_sets`, `vertex_disjoint_3k_cycles`)**
+   Preveri, ali so vsi cikli v grafu po vozliščih disjunktni in dolžine deljive s 3.
+2. **Izčrpno preverjanje (`run_conjecture2_disjoint_exhaustive`)**
+   Za $n = 1, \dots, 10$ izloči vse grafe iz tega razreda, izračuna natančno $\chi_o(G)$ in rezultate shrani v `rezultati_domneva2_disjunktni.json`.
+3. **Konstruktivno vzorčenje in testiranje (`sample_disjoint_3k_graph`, `test_conjecture2_disjoint_large`)**
+   Za večje rede ($n \in \{30, 50, 75, 100\}$) gradi povezane ravninske grafe z disjunktnimi cikli dolžin 3, 6 in 9 (brez čistih dreves), z `odd_coloring(adj, 3)` preveri obstoj lihega 3-barvanja in grafe shrani v `grafi_domneva2_disjunktni.jsonl`.
