@@ -82,7 +82,6 @@ Projekt zajema tri sklope:
 
 \section*{Metode in program}
 
-% V Metodah in programu samo na kratko opišita svoj del kode.
 
 \subsection*{Iskanje lihega barvanja (backtracking)}
 
@@ -152,18 +151,99 @@ $n$ & št. grafov & backtracking [s] & ILP [s] \\
 
 \subsection*{Generiranje grafov in filtriranje po razredih}
 
+Grafe generiramo po številu vozlišč $n$ s programoma \texttt{geng} (možnost \texttt{-c} za povezane grafe) in \texttt{planarg}, 
+ki obdrži samo ravninske grafe (funkcija \texttt{geng\_planarg\_graphs}). Število povezav omejimo z $n-1\le m\le 3n-6$, saj 
+ima povezan ravninski graf vsaj $n-1$ in za $n\ge 3$ največ $3n-6$ povezav. Vsak neizomorfni graf tako obravnavamo natanko enkrat.
+
+Za filtriranje z iskanjem v globino poiščemo vse enostavne cikle do dolžine $L$ in za vsak cikel zapomnimo množico njegovih 
+povezav (\texttt{short\_cycle\_edge\_sets}). Tako zajamemo tudi cikle s povezavami med nesosednjimi vozlišči. Vsak cikel 
+štejemo enkrat: začetno vozlišče je najmanjše v ciklu, od obeh smeri obhoda pa izberemo eno. Razredi (a)--(e) so nato preverjeni 
+z ločenimi funkcijami:
+\begin{itemize}
+  \item (a) \texttt{has\_adjacent\_triangles}: za vsako povezavo štejemo trikotnike, ki jo vsebujejo; če jih je več kot en, sta dva trikotnika sosednja.
+  \item (b) \texttt{has\_adjacent\_cycles\_at\_most}: iščemo dva cikla dolžine največ $L\in\{4,5\}$ s skupno povezavo.
+  \item (c), (e) \texttt{has\_intersecting\_cycles\_at\_most}: iščemo dva cikla dolžine največ 4 oziroma 5 s skupnim vozliščem.
+  \item (d) \texttt{has\_four\_cycle\_adjacent\_to\_two\_four\_cycles}: za vsak 4-cikel poiščemo druge 4-cikle, s katerimi deli povezavo, in zavržemo graf, če jih je pri kakšnem vsaj dva.
+\end{itemize}
+Filtre smo preizkusili na majhnih grafih, kjer poznamo pravilni odgovor (na primer metuljček in dva petkotnika s skupno povezavo). 
+Za vsak graf iz razreda izračunamo $\chi_o(G)$ z \texttt{odd\_chromatic\_number}, najdeno barvanje preverimo z 
+\texttt{is\_odd\_coloring} in za vsak red $n$ shranimo število grafov, porazdelitev vrednosti $\chi_o$, največjo vrednost, čas 
+ter zapise graph6 vseh grafov s $\chi_o=5$ (in morebitnih z več kot petimi barvami). Rezultate po vsakem redu shranimo v 
+datoteko JSON, da lahko izračun nadaljujemo.
+
+\subsection*{Naključni grafi in preverjanje domnev}
+
+Za večje grafe generiranje z \texttt{geng} in \texttt{planarg} ni več izvedljivo, zato grafe izbiramo naključno.
+
+\textbf{Domneva 1} ($\chi_o(G)\le 4$ za vsak povezan ravninski graf iz razreda (e), $G\ne C_5$). Najprej generiramo naključno ravninsko triangulacijo reda $n$ (\texttt{random\_planar\_triangulation}): začnemo s trikotnikom in na vsakem koraku v naključno lice vstavimo novo vozlišče, povezano z vsemi tremi oglišči lica. Nato iz grafa brišemo naključno povezavo izmed tistih, ki ležijo na dveh kratkih ciklih s skupnim vozliščem, dokler graf ne pripada razredu (e) (\texttt{sample\_class\_e\_planar\_graph}). Na koncu preverimo, da je graf povezan in ravninski. Ker je triangulacija najgostejši ravninski graf, pričakujemo, da so tu liha barvanja najtežja. Za vsak graf z \texttt{odd\_coloring} poiščemo barvanje s 4 barvami (\texttt{has\_odd\_4\_coloring}) in ga preverimo z \texttt{is\_odd\_coloring}.
+
+\textbf{Domneva 2} ($\chi_o(G)\le 3$). Obravnavamo ravninske grafe, v katerih so vsi cikli po vozliščih disjunktni in imajo dolžino, deljivo s 3 (\texttt{vertex\_disjoint\_3k\_cycles}). Pri majhnih grafih ($n\le 9$) pregledamo vse grafe takega razreda, ki jih dobimo z \texttt{geng} in \texttt{planarg}. Pri večjih grafih izmenično generiramo naključna drevesa in naključne grafe, ki jih sestavimo tako, da na že zgrajen graf dodajamo liste ali cikle dolžine 3, 6 ali 9, pripete na vozlišče, ki še ni na nobenem ciklu (\texttt{sample\_disjoint\_3k\_graph}). Za vsak graf z \texttt{odd\_coloring} poiščemo barvanje s 3 barvami.
+
+
+
+
 \section*{Ugotovitve}
 
-% Za svoj sklop napišita, ka sta računala in ka sta ugotovila (pa tabele in slike
-% je pomojem fajn, da damo).
 
 \subsection*{Razredi (a)--(e): majhni grafi}
 
-\subsection*{Grafi, ki potrebujejo 5 barv}
+Za vsak razred smo pregledali vse povezane ravninske grafe do 10 vozlišč. Tabela~\ref{tab:razredi} prikazuje, koliko grafov je v razredu in koliko od njih potrebuje natanko 5 barv. Za $n\le 4$ je $\chi_o(G)\le n$, grafov s petimi barvami ni.
 
-\subsection*{Domneve za meje 3, 4 in 5 ter test na večjih grafih}
+\begin{table}[h]
+\centering
+\begin{tabular}{rrrrrrr}
+\hline
+$n$ & (a) & (b), $L=4$ & (b), $L=5$ & (c) & (d) & (e) \\
+\hline
+5  & 11 (1)     & 9 (1)    & 9 (1)   & 8 (1)   & 13 (1)    & 8 (1)   \\
+6  & 38 (0)     & 25 (0)   & 23 (0)  & 22 (0)  & 47 (0)    & 20 (0)  \\
+7  & 159 (1)    & 80 (0)   & 65 (0)  & 63 (0)  & 195 (0)   & 50 (0)  \\
+8  & 882 (2)    & 302 (0)  & 208 (0) & 224 (0) & 1018 (0)  & 151 (0) \\
+9  & 6242 (17)  & 1340 (2) & 734 (1) & 896 (2) & 6407 (2)  & 483 (0) \\
+10 & 55316 (56) & 7024 (1) & 2904 (0)& 4230 (0)& 49123 (1) & 1770 (0)\\
+\hline
+\end{tabular}
+\caption{Število povezanih ravninskih grafov z $n$ vozlišči v posameznem razredu; v oklepaju je število grafov, ki potrebujejo natanko 5 barv.}
+\label{tab:razredi}
+\end{table}
 
-\section*{Zaključek}
+V nobenem razredu in pri nobenem $n\le 10$ ni grafa z $\chi_o(G)>5$, kar se ujema z domnevo $\chi_o(G)\le 5$. Največja vrednost $\chi_o$ je 5 pri tistih $n$, kjer obstaja graf s petimi barvami, sicer 4. Pri $n=5$ je v vsakem razredu natanko en graf s petimi barvami, to je $C_5$. V razredu (e) je to tudi edini tak graf do 10 vozlišč. Pri razredih (a), (b), (c) in (d) se pri $n=9$ in deloma $n=7$ ter $n=10$ pojavijo še drugi grafi s petimi barvami. Pri razredu (a) jih je z $n$ vedno več (1, 0, 1, 2, 17, 56), kar nakazuje, da jih je več kot samo $C_5$ in da lahko obstaja neskončna družina. Čas računanja za $n=10$ je med 95 s (razred (a)) in 330 s (razred (e)).
+
+\subsection*{Domneva 1: $\chi_o(G)\le 4$ v razredu (e)}
+
+Iz tabele sledi, da je $C_5$ edini graf iz razreda (e) s petimi barvami do 10 vozlišč. Domnevo, da ima vsak drug povezan ravninski graf iz razreda (e) liho 4-barvanje, smo preizkusili na naključno generiranih grafih. Za vsak $n\in\{15,20,30,50\}$ smo testirali 50 grafov, za $n\in\{75,100\}$ pa po 20. Pri vseh smo našli liho barvanje s 4 barvami, protiprimerov ni.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{rrrr}
+\hline
+$n$ & št. grafov & z lihim 4-barvanjem & čas [s] \\
+\hline
+15  & 50 & 50 & 26 \\
+20  & 50 & 50 & 82 \\
+30  & 50 & 50 & 357 \\
+50  & 50 & 50 & 1909 \\
+75  & 20 & 20 & 4876 \\
+100 & 20 & 20 & 15710 \\
+\hline
+\end{tabular}
+\caption{Preizkus domneve 1 na naključnih grafih iz razreda (e).}
+\end{table}
+
+Večino časa vzame generiranje grafov (pri $n=100$ približno 217 s na graf), iskanje 4-barvanja pa je hitro (pod 0.01 s). Vzorec ni enakomerno naključen, ker grafe dobimo z brisanjem povezav iz triangulacije.
+
+\subsection*{Domneva 2: $\chi_o(G)\le 3$}
+
+Domnevo smo postavili za ravninske grafe, v katerih so vsi cikli po vozliščih disjunktni in imajo dolžino, deljivo s 3. Pri $n\le 9$ smo pregledali vse take grafe (1, 1, 2, 3, 6, 15, 33, 85, 225 grafov za $n=1,\dots,9$) in pri vseh je $\chi_o(G)\le 3$. Za večje grafe smo za vsak $n\in\{15,20,30,50,75,100\}$ generirali po 50 naključnih grafov, polovico dreves in polovico grafov z disjunktnimi cikli dolžine 3, 6 ali 9. Pri vseh smo našli liho barvanje s 3 barvami.
+
+Zahteva po disjunktnosti ciklov je nujna. Pri grafih, kjer so cikli dolžine, deljive s 3, lahko imajo skupno vozlišče, so se že pri $n=5$ pojavili grafi z $\chi_o=4$ (na primer dva trikotnika s skupnim vozliščem).
+
+
+\section{Zaključek}
+
+Napisali smo natančen program za izračun $\chi_o(G)$, ki temelji na iskanju z vračanjem. Njegovo pravilnost smo preverili na ciklih, polnih grafih, zvezdah, z grobo silo na vseh povezanih grafih do 5 vozlišč ter z neodvisnim ILP modelom na vseh povezanih ravninskih grafih do 7 vozlišč. S tem smo za razrede (a)--(e) pregledali vse povezane ravninske grafe do 10 vozlišč. Pri nobenem ni bilo $\chi_o(G)>5$, kar je skladno z domnevo $\chi_o(G)\le 5$. Graf $C_5$ je edini graf s petimi barvami v razredu (e) do 10 vozlišč, v ostalih razredih pa se pri $n=9$ (v razredu (a) že pri $n=7$) pojavijo še drugi grafi s petimi barvami. Pri razredu (a) jih je z večanjem $n$ vedno več, kar nakazuje, da obstaja neskončna družina takih grafov. Tega nismo dokazali, prav tako nismo sistematično analizirali njihove strukture.
+
+Domnevo $\chi_o(G)\le 4$ za grafe iz razreda (e) razen $C_5$ smo preizkusili na naključnih grafih do 100 vozlišč, domnevo $\chi_o(G)\le 3$ za grafe z disjunktnimi cikli dolžine, deljive s 3, pa na vseh takih grafih do 9 vozlišč in na naključnih grafih do 100 vozlišč. Protiprimerov nismo našli. Če dovolimo, da se cikli sekajo, domneva o treh barvah ne drži: že dva trikotnika s skupnim vozliščem potrebujeta 4 barve. Rezultati so računski preizkusi na končnem naboru grafov in ne dokazi. Naključni grafi niso enakomerno naključni, saj jih dobimo z brisanjem povezav iz triangulacij. Računanje pa hitro postane počasno: že pri 10 vozliščih traja do pet minut, zato večjih redov nismo pregledali.
 
 
 
