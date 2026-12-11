@@ -9,6 +9,7 @@
 \usepackage{titlesec}
 \usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
+\usepackage{graphicx}
 \hypersetup{pdftitle={Liha barvanja ravninskih grafov brez sosednjih kratkih ciklov}}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{4pt}
@@ -207,7 +208,10 @@ $n$ & (a) & (b), $L=4$ & (b), $L=5$ & (c) & (d) & (e) \\
 \label{tab:razredi}
 \end{table}
 
-V nobenem razredu in pri nobenem $n\le 10$ ni grafa z $\chi_o(G)>5$, kar se ujema z domnevo $\chi_o(G)\le 5$. Največja vrednost $\chi_o$ je 5 pri tistih $n$, kjer obstaja graf s petimi barvami, sicer 4. Pri $n=5$ je v vsakem razredu natanko en graf s petimi barvami, to je $C_5$. V razredu (e) je to tudi edini tak graf do 10 vozlišč. Pri razredih (a), (b), (c) in (d) se pri $n=9$ in deloma $n=7$ ter $n=10$ pojavijo še drugi grafi s petimi barvami. Pri razredu (a) jih je z $n$ vedno več (1, 0, 1, 2, 17, 56), kar nakazuje, da jih je več kot samo $C_5$ in da lahko obstaja neskončna družina. Čas računanja za $n=10$ je med 95 s (razred (a)) in 330 s (razred (e)).
+V nobenem razredu in pri nobenem $n\le 10$ ni grafa z $\chi_o(G)>5$, kar se ujema z domnevo $\chi_o(G)\le 5$. Največja vrednost $\chi_o$ je 5 pri tistih $n$, kjer obstaja graf s petimi barvami, sicer je ta vrednost 4 (za $n \geq  4$). Pri $n=5$ je v vsakem razredu natanko en graf s petimi barvami, to je $C_5$. V razredu (e) je to tudi edini tak graf do 10 vozlišč. Pri razredih (a), (b), (c) in (d) se pri $n=9$ in deloma $n=7$ ter $n=10$ pojavijo še drugi grafi s petimi barvami. Pri razredu (a) jih je z $n$ vedno več (1, 0, 1, 2, 17, 56), kar nakazuje, da jih je več kot samo $C_5$ in da lahko obstaja neskončna družina. Čas računanja za $n=10$ je med 95 s (razred (a)) in 330 s (razred (e)).
+
+%% GRAF %%
+Grafe, ki ustrezajo tem razredom in imajo liho barvanje je možno zgenerirati v datoteki Grafi\_po\_razdredih.ipynp.
 
 \subsection*{Domneva 1: $\chi_o(G)\le 4$ v razredu (e)}
 
@@ -239,13 +243,17 @@ Domnevo smo postavili za ravninske grafe, v katerih so vsi cikli po vozliščih 
 Zahteva po disjunktnosti ciklov je nujna. Pri grafih, kjer so cikli dolžine, deljive s 3, lahko imajo skupno vozlišče, so se že pri $n=5$ pojavili grafi z $\chi_o=4$ (na primer dva trikotnika s skupnim vozliščem).
 
 
-\section{Zaključek}
+\section*{Zaključek}
 
 Napisali smo natančen program za izračun $\chi_o(G)$, ki temelji na iskanju z vračanjem. Njegovo pravilnost smo preverili na ciklih, polnih grafih, zvezdah, z grobo silo na vseh povezanih grafih do 5 vozlišč ter z neodvisnim ILP modelom na vseh povezanih ravninskih grafih do 7 vozlišč. S tem smo za razrede (a)--(e) pregledali vse povezane ravninske grafe do 10 vozlišč. Pri nobenem ni bilo $\chi_o(G)>5$, kar je skladno z domnevo $\chi_o(G)\le 5$. Graf $C_5$ je edini graf s petimi barvami v razredu (e) do 10 vozlišč, v ostalih razredih pa se pri $n=9$ (v razredu (a) že pri $n=7$) pojavijo še drugi grafi s petimi barvami. Pri razredu (a) jih je z večanjem $n$ vedno več, kar nakazuje, da obstaja neskončna družina takih grafov. Tega nismo dokazali, prav tako nismo sistematično analizirali njihove strukture.
 
 Domnevo $\chi_o(G)\le 4$ za grafe iz razreda (e) razen $C_5$ smo preizkusili na naključnih grafih do 100 vozlišč, domnevo $\chi_o(G)\le 3$ za grafe z disjunktnimi cikli dolžine, deljive s 3, pa na vseh takih grafih do 9 vozlišč in na naključnih grafih do 100 vozlišč. Protiprimerov nismo našli. Če dovolimo, da se cikli sekajo, domneva o treh barvah ne drži: že dva trikotnika s skupnim vozliščem potrebujeta 4 barve. Rezultati so računski preizkusi na končnem naboru grafov in ne dokazi. Naključni grafi niso enakomerno naključni, saj jih dobimo z brisanjem povezav iz triangulacij. Računanje pa hitro postane počasno: že pri 10 vozliščih traja do pet minut, zato večjih redov nismo pregledali.
 
+\section*{Deklaracija o uporabi umetne inteligence}
 
+Vso potrebno kodo, ki smo jo potrebovali za ta projekt, smo napisali s pomočjo umetne inteligence (Claude in ChatGPT). 
+Delovanje kode in dobljene rezultate smo preverili sami. Z umetno inteligenco smo si pomagali tudi pri pisanju tega poročila.
+Do ugotovitev smo prišli sami.
 
 \bibliographystyle{plain}
 \bibliography{viri}
